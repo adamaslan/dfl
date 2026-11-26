@@ -22,9 +22,13 @@ const Nav = () => {
         Drinks Food<span className="font-light text-3xl"> Life</span>
       </Link>
       {/* Burger Menu */}
-      <div
+      <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex flex-col cursor-pointer w-8 h-8 justify-around items-center md:hidden"
+        aria-expanded={isOpen}
+        aria-controls="site-nav-links"
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        className="flex flex-col cursor-pointer w-8 h-8 justify-around items-center md:hidden bg-transparent border-0 p-0 text-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <span
           className={`block w-8 h-[3px] bg-current transition-transform ${
@@ -41,21 +45,23 @@ const Nav = () => {
             isOpen ? "-rotate-45 -translate-y-2" : ""
           }`}
         ></span>
-      </div>
-      {/* Navigation Links */}
+      </button>
+      {/* Navigation Links. Hidden (not just collapsed) when closed, so keyboard
+          focus cannot land on links the user cannot see. */}
       <div
-        className={`flex flex-col items-center justify-between w-full mt-4 transition-all duration-300 ease-in-out md:flex-row md:mt-0 ${
-          isOpen ? "max-h-screen" : "max-h-0 overflow-hidden"
-        } md:max-h-full md:w-auto`}
+        id="site-nav-links"
+        className={`${
+          isOpen ? "flex" : "hidden"
+        } flex-col items-center justify-between w-full mt-4 md:flex md:flex-row md:mt-0 md:w-auto`}
       >
         <Link
-          href="./subscribe"
+          href="/subscribe"
           className="py-2 px-4 text-center text-current text-lg hover:text-yellow-500 transition-colors"
         >
           Subscribe
         </Link>
         <Link
-          href="./about"
+          href="/about"
           className="py-2 px-4 text-center text-current text-lg hover:text-yellow-500 transition-colors"
         >
           About
